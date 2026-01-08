@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizNova - 2 Tilli Sayt</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#FFF8F0;color:#333;line-height:1.6;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+
+header{
+  background:url('https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?fit=crop&w=1600&q=80') no-repeat center center;
+  background-size:cover;color:white;text-align:center;padding:100px 20px;
+}
+header h1{font-size:3em;text-shadow:2px 2px 10px rgba(0,0,0,0.6);}
+header p{font-size:1.2em;margin-top:10px;text-shadow:1px 1px 6px rgba(0,0,0,0.5);}
+
+nav{background:#FF6347;text-align:center;padding:10px 0;position:sticky;top:0;z-index:100;}
+nav a{color:white;margin:0 10px;padding:10px 15px;border-radius:6px;transition:0.3s;display:inline-block;}
+nav a:hover{background:#FF4500;}
+
+.lang-switcher{position:fixed;top:10px;right:20px;background:#FF6347;color:white;padding:10px 20px;border-radius:8px;cursor:pointer;z-index:101;}
+.lang-switcher:hover{background:#FF4500;}
+
+/* ====== Slider ====== */
+.slider{position:relative;max-width:100%;margin:20px auto;border-radius:12px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,0.2);}
+.slides{display:none;width:100%;transition:0.5s ease;}
+.slider img{width:100%;display:block;}
+.prev,.next{cursor:pointer;position:absolute;top:50%;width:auto;margin-top:-22px;padding:12px;color:white;font-weight:bold;font-size:24px;border-radius:0 3px 3px 0;user-select:none;transition:0.3s;}
+.next{right:0;border-radius:3px 0 0 3px;}
+.prev:hover,.next:hover{background:rgba(0,0,0,0.5);}
+.dots{text-align:center;margin-top:10px;}
+.dot{cursor:pointer;height:12px;width:12px;margin:0 3px;background:#bbb;border-radius:50%;display:inline-block;transition:background 0.3s;}
+.active,.dot:hover{background:#FF6347;}
+
+main{padding:20px;}
+section{margin-bottom:40px;opacity:0;transform:translateY(50px);transition:1s;}
+section.visible{opacity:1;transform:translateY(0);}
+section h2{font-size:1.8em;color:#FF6347;margin-bottom:15px;}
+section p{margin-bottom:15px;}
+
+
+.cards{display:flex;flex-wrap:wrap;justify-content:space-around;}
+.card{
+  background:white;border-radius:12px;width:250px;margin:10px;padding:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:0.3s;text-align:center;
+}
+.card img{width:100%;border-radius:10px;margin-bottom:10px;}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;}
+.gallery img{width:200px;margin:8px;border-radius:10px;cursor:pointer;transition:0.3s;}
+.gallery img:hover{transform:scale(1.05);}
+
+/* ====== Lightbox ====== */
+#lightbox{display:none;position:fixed;z-index:1000;padding-top:60px;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.9);}
+#lightbox img{margin:auto;display:block;max-width:80%;max-height:80%;}
+#lightbox span{position:absolute;top:20px;right:35px;color:#fff;font-size:40px;font-weight:bold;cursor:pointer;}
+
+/* ====== Contact Form ====== */
+form{max-width:400px;margin:20px auto;background:#FFF0E0;padding:20px;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+input,textarea{width:100%;padding:10px;margin-bottom:10px;border:1px solid #FFBC9A;border-radius:6px;}
+input[type="submit"]{background:#FF7F50;color:white;border:none;cursor:pointer;transition:0.3s;}
+input[type="submit"]:hover{background:#FF6347;}
+
+
+footer{background:#FF6347;color:white;text-align:center;padding:15px;margin-top:20px;border-radius:15px 15px 0 0;}
+
+@media(max-width:768px){.cards,.gallery{flex-direction:column;align-items:center;}.card{width:80%;}}
+</style>
+</head>
+<body>
+
+    
+<div class="lang-switcher" id="lang-switcher">O'zbekcha / English</div>
+
+
+
+<header>
+  <h1 id="header-title">BizNova</h1>
+  <p id="header-subtitle">Sizning telefon va desktop uchun mukammal sayt</p>
+</header>
+
+
+
+<nav>
+  <a href="#home" id="nav-home">Bosh sahifa</a>
+  <a href="#about" id="nav-about">Biz haqimizda</a>
+  <a href="#services" id="nav-services">Xizmatlar</a>
+  <a href="#portfolio" id="nav-portfolio">Portfolio</a>
+  <a href="#blog" id="nav-blog">Yangiliklar</a>
+  <a href="#contact" id="nav-contact">Kontakt</a>
+</nav>
+
+<main>
+  
+    
+  <section id="home">
+    <h2 id="home-title">Bosh sahifa</h2>
+    <p id="home-desc">BizNova - telefon va desktop uchun interaktiv sayt yaratadi.</p>
+    <div class="slider">
+      <img class="slides" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?fit=crop&w=800&q=80">
+      <img class="slides" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=800&q=80">
+      <img class="slides" src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?fit=crop&w=800&q=80">
+      <a class="prev">&#10094;</a>
+      <a class="next">&#10095;</a>
+    </div>
+    <div class="dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </section>
+
+  
+  <section id="about">
+    <h2 id="about-title">Biz haqimizda</h2>
+    <p id="about-desc">BizNova – innovatsion va interaktiv saytlar yaratadi.</p>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?fit=crop&w=300&q=80">
+        <h3 id="about-card1">Jamoa</h3>
+        <p id="about-card1-desc">Kreativ dizaynerlar va dasturchilar.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?fit=crop&w=300&q=80">
+        <h3 id="about-card2">Missiya</h3>
+        <p id="about-card2-desc">Yuqori sifatli saytlar yaratish.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?fit=crop&w=300&q=80">
+        <h3 id="about-card3">Vizyon</h3>
+        <p id="about-card3-desc">Raqobatbardosh va zamonaviy yechimlar.</p>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <section id="services">
+    <h2 id="services-title">Xizmatlar</h2>
+    <p id="services-desc">BizNova quyidagi xizmatlarni taqdim etadi:</p>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?fit=crop&w=300&q=80">
+        <h3 id="services-card1">Web Dizayn</h3>
+        <p id="services-card1-desc">Chiroyli va zamonaviy dizayn yaratish.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1521790363030-4b8c18e6d5aa?fit=crop&w=300&q=80">
+        <h3 id="services-card2">Responsive</h3>
+        <p id="services-card2-desc">Mobil va desktop qurilmalarga moslashuv.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?fit=crop&w=300&q=80">
+        <h3 id="services-card3">SEO</h3>
+        <p id="services-card3-desc">Saytingizni qidiruv tizimlariga moslash.</p>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <section id="portfolio">
+    <h2 id="portfolio-title">Portfolio</h2>
+    <p id="portfolio-desc">So'nggi loyihalarimiz:</p>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c" alt="Project 1">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Project 2">
+      <img src="https://images.unsplash.com/photo-1521790363030-4b8c18e6d5aa" alt="Project 3">
+    </div>
+  </section>
+
+
+  
+  <section id="blog">
+    <h2 id="blog-title">Yangiliklar</h2>
+    <p id="blog-desc">Eng so'nggi yangiliklarimiz:</p>
+    <div class="cards">
+      <div class="card">
+        <h3 id="blog-card1">Yangilik 1</h3>
+        <p id="blog-card1-desc">Yangi loyiha boshlandi.</p>
+      </div>
+      <div class="card">
+        <h3 id="blog-card2">Yangilik 2</h3>
+        <p id="blog-card2-desc">Saytimiz yangilandi.</p>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <section id="contact">
+    <h2 id="contact-title">Kontakt</h2>
+    <p id="contact-desc">Biz bilan bog'lanish:</p>
+    <form>
+      <input type="text" placeholder="Ismingiz" id="contact-name" required>
+      <input type="email" placeholder="Email" id="contact-email" required>
+      <textarea placeholder="Xabaringiz" id="contact-message" rows="5" required></textarea>
+      <input type="submit" value="Yuborish" id="contact-submit">
+    </form>
+  </section>
+</main>
+
+
+<footer>
+  <p id="footer-text">© 2026 BizNova.</p>
+</footer>
+
+
+
+<div id="lightbox">
+  <span id="close">&times;</span>
+  <img id="lightbox-img" src="">
+</div>
+
+<script>
+
+
+var slideIndex = 0;
+var slides = document.getElementsByClassName("slides");
+var dots = document.getElementsByClassName("dot");
+showSlides(slideIndex);
+
+function showSlides(n){
+  for(var i=0;i<slides.length;i++){slides[i].style.display="none";}
+  for(var i=0;i<dots.length;i++){dots[i].className=dots[i].className.replace(" active","");}
+  slides[n].style.display="block";
+  dots[n].className += " active";
+}
+
+function nextSlide(n){
+  slideIndex = (slideIndex + n + slides.length) % slides.length;
+  showSlides(slideIndex);
+}
+
+document.querySelector(".prev").onclick = function(){nextSlide(-1);}
+document.querySelector(".next").onclick = function(){nextSlide(1);}
+for(var i=0;i<dots.length;i++){
+  (function(i){dots[i].onclick=function(){slideIndex=i;showSlides(i);};})(i);
+}
+
+
+
+setInterval(function(){nextSlide(1);},5000);
+
+
+var sections = document.querySelectorAll("section");
+window.addEventListener("scroll",function(){
+  sections.forEach(function(sec){
+    var top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){sec.classList.add("visible");}
+  });
+});
+
+
+
+var gallery = document.querySelectorAll(".gallery img");
+var lightbox = document.getElementById("lightbox");
+var lightboxImg = document.getElementById("lightbox-img");
+var close = document.getElementById("close");
+
+gallery.forEach(function(img){
+  img.onclick = function(){
+    lightbox.style.display="block";
+    lightboxImg.src=this.src;
+  }
+});
+close.onclick = function(){lightbox.style.display="none";}
+lightbox.onclick = function(e){if(e.target==this){lightbox.style.display="none";}}
+
+
+
+var lang = "uz";
+document.getElementById("lang-switcher").onclick=function(){
+  lang = (lang=="uz")?"en":"uz";
+  updateLanguage();
+}
+
+function updateLanguage(){
+  if(lang=="uz"){
+    document.getElementById("header-subtitle").innerText="Sizning telefon va desktop uchun mukammal sayt";
+    document.getElementById("nav-home").innerText="Bosh sahifa";
+    document.getElementById("nav-about").innerText="Biz haqimizda";
+    document.getElementById("nav-services").innerText="Xizmatlar";
+    document.getElementById("nav-portfolio").innerText="Portfolio";
+    document.getElementById("nav-blog").innerText="Yangiliklar";
+    document.getElementById("nav-contact").innerText="Kontakt";
+
+    document.getElementById("home-title").innerText="Bosh sahifa";
+    document.getElementById("home-desc").innerText="BizNova – telefon va desktop uchun interaktiv sayt yaratadi.";
+
+    document.getElementById("about-title").innerText="Biz haqimizda";
+
+
+document.getElementById("about-desc").innerText="BizNova – innovatsion va interaktiv saytlar yaratadi.";
+    document.getElementById("about-card1").innerText="Jamoa";
+    document.getElementById("about-card1-desc").innerText="Kreativ dizaynerlar va dasturchilar.";
+    document.getElementById("about-card2").innerText="Missiya";
+    document.getElementById("about-card2-desc").innerText="Yuqori sifatli saytlar yaratish.";
+    document.getElementById("about-card3").innerText="Vizyon";
+    document.getElementById("about-card3-desc").innerText="Raqobatbardosh va zamonaviy yechimlar.";
+
+    document.getElementById("services-title").innerText="Xizmatlar";
+    document.getElementById("services-desc").innerText="BizNova quyidagi xizmatlarni taqdim etadi:";
+    document.getElementById("services-card1").innerText="Web Dizayn";
+    document.getElementById("services-card1-desc").innerText="Chiroyli va zamonaviy dizayn yaratish.";
+    document.getElementById("services-card2").innerText="Responsive";
+    document.getElementById("services-card2-desc").innerText="Mobil va desktop qurilmalarga moslashuv.";
+    document.getElementById("services-card3").innerText="SEO";
+    document.getElementById("services-card3-desc").innerText="Saytingizni qidiruv tizimlariga moslash.";
+
+    document.getElementById("portfolio-title").innerText="Portfolio";
+    document.getElementById("portfolio-desc").innerText="So‘nggi loyihalarimiz:";
+
+    document.getElementById("blog-title").innerText="Yangiliklar";
+    document.getElementById("blog-desc").innerText="Eng so‘nggi yangiliklarimiz:";
+    document.getElementById("blog-card1").innerText="Yangilik 1";
+    document.getElementById("blog-card1-desc").innerText="Yangi loyiha boshlandi.";
+    document.getElementById("blog-card2").innerText="Yangilik 2";
+    document.getElementById("blog-card2-desc").innerText="Saytimiz yangilandi.";
+
+    document.getElementById("contact-title").innerText="Kontakt";
+    document.getElementById("contact-desc").innerText="Biz bilan bog‘laning:";
+    document.getElementById("contact-name").placeholder="Ismingiz";
+    document.getElementById("contact-email").placeholder="Email";
+    document.getElementById("contact-message").placeholder="Xabaringiz";
+    document.getElementById("contact-submit").value="Yuborish";
+
+    document.getElementById("footer-text").innerText="© 2026 BizNova. Barcha huquqlar himoyalangan.";
+  }else{
+    document.getElementById("header-subtitle").innerText="Perfect website for mobile and desktop";
+    document.getElementById("nav-home").innerText="Home";
+    document.getElementById("nav-about").innerText="About";
+    document.getElementById("nav-services").innerText="Services";
+    document.getElementById("nav-portfolio").innerText="Portfolio";
+    document.getElementById("nav-blog").innerText="Blog";
+    document.getElementById("nav-contact").innerText="Contact";
+
+    document.getElementById("home-title").innerText="Home";
+    document.getElementById("home-desc").innerText="BizNova creates interactive websites for mobile and desktop.";
+
+    document.getElementById("about-title").innerText="About";
+    document.getElementById("about-desc").innerText="BizNova creates innovative and interactive websites.";
+    document.getElementById("about-card1").innerText="Team";
+    document.getElementById("about-card1-desc").innerText="Creative designers and developers.";
+    document.getElementById("about-card2").innerText="Mission";
+    document.getElementById("about-card2-desc").innerText="Creating high-quality websites.";
+    document.getElementById("about-card3").innerText="Vision";
+    document.getElementById("about-card3-desc").innerText="Competitive and modern solutions.";
+
+    document.getElementById("services-title").innerText="Services";
+    document.getElementById("services-desc").innerText="BizNova provides the following services:";
+
+document.getElementById("services-card1").innerText="Web Design";
+    document.getElementById("services-card1-desc").innerText="Creating beautiful and modern designs.";
+    document.getElementById("services-card2").innerText="Responsive";
+    document.getElementById("services-card2-desc").innerText="Adapts to mobile and desktop devices.";
+    document.getElementById("services-card3").innerText="SEO";
+    document.getElementById("services-card3-desc").innerText="Optimize your site for search engines.";
+
+    document.getElementById("portfolio-title").innerText="Portfolio";
+    document.getElementById("portfolio-desc").innerText="Our latest projects:";
+
+    document.getElementById("blog-title").innerText="Blog";
+    document.getElementById("blog-desc").innerText="Our latest news:";
+    document.getElementById("blog-card1").innerText="News 1";
+    document.getElementById("blog-card1-desc").innerText="New project started.";
+    document.getElementById("blog-card2").innerText="News 2";
+    document.getElementById("blog-card2-desc").innerText="Our website is updated.";
+
+    document.getElementById("contact-title").innerText="Contact";
+    document.getElementById("contact-desc").innerText="Get in touch with us:";
+    document.getElementById("contact-name").placeholder="Your Name";
+    document.getElementById("contact-email").placeholder="Email";
+    document.getElementById("contact-message").placeholder="Your Message";
+    document.getElementById("contact-submit").value="Send";
+
+    document.getElementById("footer-text").innerText="© 2026 BizNova. All rights reserved.";
+  }
+}
+
+</script>
+</body>
+</html>
